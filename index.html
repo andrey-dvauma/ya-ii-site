@@ -345,6 +345,32 @@ h1 em{font-style:italic;color:var(--gold2)}
 
 /* ===== Я ЧУТЬ ЛЕВЕЕ ===== */
 .lb-y{justify-content:center!important;padding-right:8px!important;padding-left:0!important}
+
+/* ===== ЖИВОЙ ЛОГОТИП: ПЕРЕЛИВ + СВЕЧЕНИЕ ===== */
+.logo .lb{overflow:hidden!important}
+.lb-ai{animation:aiBreath 4.8s ease-in-out infinite!important}
+.lb-ai::after{content:"";position:absolute;top:-30%;left:-80%;width:60%;height:160%;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.62) 48%,rgba(255,255,255,.15) 60%,transparent 78%);transform:rotate(12deg);animation:aiShine 6.2s ease-in-out infinite;pointer-events:none;border-radius:50%}
+.lb-y{animation:creamGlow 6.5s ease-in-out infinite!important}
+.logo-sub{background:linear-gradient(100deg,#c9a227 0%,#e7cb84 18%,#fff3c9 32%,#e7cb84 48%,#c9a227 62%,#f6df9e 78%,#c9a227 100%)!important;background-size:230% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:subShine 7.5s linear infinite!important;filter:drop-shadow(0 0 8px rgba(201,162,39,.12))}
+.logo:hover .lb-ai{animation-duration:2.8s!important}
+@keyframes aiBreath{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.30),0 0 0 rgba(231,203,132,0)}50%{box-shadow:0 4px 18px rgba(0,0,0,.30),0 0 24px rgba(231,203,132,.35)}}
+@keyframes aiShine{0%,58%{left:-80%}78%,100%{left:130%}}
+@keyframes creamGlow{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 0 rgba(246,240,228,0)}50%{box-shadow:0 4px 16px rgba(0,0,0,.25),0 0 20px rgba(246,240,228,.18)}}
+@keyframes subShine{to{background-position:-230% 0}}
+@media(prefers-reduced-motion:reduce){.lb-ai,.lb-y,.lb-ai::after,.logo-sub{animation:none!important}.logo-sub{-webkit-text-fill-color:var(--gold2)!important;color:var(--gold2)!important}}
+
+/* ===== ПОДПИСЬ: ЧИСТЫЙ ЗОЛОТОЙ ТЕКСТ + МЯГКОЕ СВЕЧЕНИЕ ===== */
+.logo-sub{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--gold2)!important;color:var(--gold2)!important;animation:subGlow 4.8s ease-in-out infinite!important;filter:none!important}
+@keyframes subGlow{0%,100%{text-shadow:0 0 0 rgba(231,203,132,0)}50%{text-shadow:0 0 10px rgba(231,203,132,.45),0 0 22px rgba(201,162,39,.20)}}
+@media(prefers-reduced-motion:reduce){.logo-sub{animation:none!important;text-shadow:none!important}}
+
+/* ===== ПОДПИСЬ ПОД ШАРАМИ, НЕ ПЕРЕКРЫВАЕТСЯ ===== */
+.logo-balls{position:relative!important;z-index:2!important}
+.logo-sub{position:relative!important;z-index:5!important;margin-top:4px!important;padding:0 2px!important}
+
+/* ===== ГЛАВНЫЙ БЛОК ЧУТЬ НИЖЕ, ЧТОБЫ НЕ ЛИПНУЛ К ЛОГОТИПУ ===== */
+.hero .wrap{transform:translateY(16px)}
+@media(max-width:920px){.hero .wrap{transform:translateY(8px)}}
 </style>
 </head>
 <body>
