@@ -245,13 +245,33 @@ h1 em{font-style:italic;color:var(--gold2)}
 @keyframes sparkBottom{0%{left:15%;top:55%;opacity:0}8%{opacity:1}48%{left:50%;top:78%;opacity:1}92%{opacity:1}100%{left:85%;top:55%;opacity:0}}
 @keyframes sparkMid{0%{left:15%;top:55%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:85%;top:55%;opacity:0}}
 @media(max-width:520px){.mind-spark{width:7px;height:7px}.mind-spark.s2,.mind-spark.s4,.mind-spark.s6{width:5px;height:5px}}
+
+/* ===== ЛОГОТИП: ОДИНАКОВЫЙ РАЗМЕР СТРОК ===== */
+.logo b{font-size:24px!important;line-height:1.05!important}
+.logo small{font-size:24px!important;line-height:1.05!important;letter-spacing:.035em!important;margin-top:2px!important;font-family:var(--sans)!important;font-weight:700!important;color:var(--gold2)!important}
+@media(max-width:1500px){.logo b,.logo small{font-size:22px!important}}
+@media(max-width:1320px){.logo b,.logo small{font-size:19px!important}}
+@media(max-width:920px){.logo b,.logo small{font-size:17px!important}}
+
+/* ===== ЛОГОТИП: РАВНЫЕ СТРОКИ БЕЗ ПЕРЕНОСА ===== */
+.logo b,.logo small{font-size:22px!important;line-height:1.05!important;white-space:nowrap!important}
+.logo small{letter-spacing:.03em!important;margin-top:2px!important;font-family:var(--sans)!important;font-weight:700!important;color:var(--gold2)!important}
+.header .nav a{font-size:18px!important;white-space:nowrap!important}
+.header .nav{gap:14px!important}
+@media(max-width:1500px){.logo b,.logo small{font-size:20px!important}.header .nav a{font-size:17px!important}.header .nav{gap:11px!important}}
+@media(max-width:1320px){.logo b,.logo small{font-size:18px!important}.header .nav a{font-size:16px!important}.header .nav{gap:9px!important}}
+@media(max-width:920px){.logo b,.logo small{font-size:17px!important}.header .nav a{font-size:20px!important}}
+
+/* ===== МЕНЮ НЕ ПЕРЕНОСИТСЯ ===== */
+.header .nav{display:flex!important;flex-wrap:nowrap!important;flex:0 0 auto!important;min-width:0!important}
+.header .nav a{display:inline-block!important;flex:0 0 auto!important;white-space:nowrap!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="#top" aria-label="Я и ИИ — на главную"><span class="logo__mark" aria-hidden="true"></span><span><b>Я и ИИ</b><small>личный помощник</small></span></a>
 <button class="burger" id="burger" aria-label="Меню">☰</button>
-<nav class="nav" id="nav"><a href="#tasks">Задачи</a><a href="#why">Почему мы</a><a href="#how">Как работает</a><a href="#pricing">Тарифы</a><a href="#contact">Контакты</a></nav>
+<nav class="nav" id="nav"><a href="#tasks">Задачи</a><a href="#why">Почему&nbsp;мы</a><a href="#how">Как&nbsp;работает</a><a href="#pricing">Тарифы</a><a href="#contact">Контакты</a></nav>
 <div class="header-right">
 <div class="lang-widget" id="langWidget"><button class="lang-btn" id="langBtn" type="button" aria-label="Язык сайта"><span class="globe">&#127760;</span><span id="langNow">RU</span></button>
 <div class="lang-menu" id="langMenu"><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en">English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="pt">Português</button><button type="button" data-lang="tr">Türkçe</button><button type="button" data-lang="zh-CN">中文</button><button type="button" data-lang="ar">العربية</button></div></div>
@@ -276,6 +296,15 @@ h1 em{font-style:italic;color:var(--gold2)}
 <div class="task"><b>Поездка</b><span>Собрать маршрут, отель и трансфер под бюджет</span></div>
 <div class="task"><b>Записи</b><span>Найти специалиста и записать на удобное время</span></div>
 <div class="who"><i></i>Человек проверяет каждый результат</div>
+</div>
+</div></section>
+
+<section class="section" id="human-ai"><div class="wrap">
+<div class="section-head reveal"><div><div class="eyebrow">Человек + ИИ</div><h2>Один ум — хорошо.<br><em>Вместе — быстрее.</em></h2></div><p>Человек держит смысл и отвечает за результат. ИИ ускоряет поиск, черновики и проверку деталей.</p></div>
+<div class="mind-stage reveal" id="mindStage"><svg class="mind-lines" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true"><path id="mindTop" d="M155 220 C300 105 700 105 845 220"/><path id="mindBottom" d="M155 220 C300 335 700 335 845 220"/><path id="mindMid" d="M155 220 L845 220" opacity=".35"/><g class="mind-dots"><circle class="mind-dot" r="4.5" fill="#fff0bf"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#mindTop"/></animateMotion></circle><circle class="mind-dot" r="3" fill="#e7cb84" opacity=".8"><animateMotion dur="3.8s" begin="1.7s" repeatCount="indefinite"><mpath href="#mindTop"/></animateMotion></circle><circle class="mind-dot" r="4" fill="#fff0bf"><animateMotion dur="4.6s" repeatCount="indefinite"><mpath href="#mindBottom"/></animateMotion></circle><circle class="mind-dot" r="2.8" fill="#e7cb84" opacity=".8"><animateMotion dur="4.6s" begin="2.2s" repeatCount="indefinite"><mpath href="#mindBottom"/></animateMotion></circle><circle class="mind-dot" r="3.2" fill="#f6e4b0"><animateMotion dur="5.4s" repeatCount="indefinite"><mpath href="#mindMid"/></animateMotion></circle><circle class="mind-dot" r="2.5" fill="#e7cb84" opacity=".7"><animateMotion dur="5.4s" begin="2.7s" repeatCount="indefinite"><mpath href="#mindMid"/></animateMotion></circle></g></svg><canvas id="mindCanvas" aria-hidden="true"></canvas>
+<div class="mind-node mind-node--a"><b>Человек</b><small>смысл · тон · ответственность</small></div>
+<div class="mind-node mind-node--b"><b>ИИ</b><small>скорость · варианты · порядок</small></div>
+<div class="mind-core"><span>результат</span><b>готово</b></div><i class="mind-spark s1"></i><i class="mind-spark s2"></i><i class="mind-spark s3"></i><i class="mind-spark s4"></i><i class="mind-spark s5"></i><i class="mind-spark s6"></i>
 </div>
 </div></section>
 
@@ -327,15 +356,6 @@ h1 em{font-style:italic;color:var(--gold2)}
 
 <div class="card reveal"><div class="num">05</div><h3>Без сюрпризов</h3><p>Стоимость и лимиты — заранее. Дополнительные задачи согласуем, а не ставим перед фактом.</p></div>
 <div class="card reveal"><div class="num">06</div><h3>Уважение к времени</h3><p>Короткие ответы, понятные следующие шаги и никаких лишних звонков и встреч.</p></div>
-</div>
-</div></section>
-
-<section class="section" id="human-ai"><div class="wrap">
-<div class="section-head reveal"><div><div class="eyebrow">Человек + ИИ</div><h2>Один ум — хорошо.<br><em>Вместе — быстрее.</em></h2></div><p>Человек держит смысл и отвечает за результат. ИИ ускоряет поиск, черновики и проверку деталей.</p></div>
-<div class="mind-stage reveal" id="mindStage"><svg class="mind-lines" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true"><path id="mindTop" d="M155 220 C300 105 700 105 845 220"/><path id="mindBottom" d="M155 220 C300 335 700 335 845 220"/><path id="mindMid" d="M155 220 L845 220" opacity=".35"/><g class="mind-dots"><circle class="mind-dot" r="4.5" fill="#fff0bf"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#mindTop"/></animateMotion></circle><circle class="mind-dot" r="3" fill="#e7cb84" opacity=".8"><animateMotion dur="3.8s" begin="1.7s" repeatCount="indefinite"><mpath href="#mindTop"/></animateMotion></circle><circle class="mind-dot" r="4" fill="#fff0bf"><animateMotion dur="4.6s" repeatCount="indefinite"><mpath href="#mindBottom"/></animateMotion></circle><circle class="mind-dot" r="2.8" fill="#e7cb84" opacity=".8"><animateMotion dur="4.6s" begin="2.2s" repeatCount="indefinite"><mpath href="#mindBottom"/></animateMotion></circle><circle class="mind-dot" r="3.2" fill="#f6e4b0"><animateMotion dur="5.4s" repeatCount="indefinite"><mpath href="#mindMid"/></animateMotion></circle><circle class="mind-dot" r="2.5" fill="#e7cb84" opacity=".7"><animateMotion dur="5.4s" begin="2.7s" repeatCount="indefinite"><mpath href="#mindMid"/></animateMotion></circle></g></svg><canvas id="mindCanvas" aria-hidden="true"></canvas>
-<div class="mind-node mind-node--a"><b>Человек</b><small>смысл · тон · ответственность</small></div>
-<div class="mind-node mind-node--b"><b>ИИ</b><small>скорость · варианты · порядок</small></div>
-<div class="mind-core"><span>результат</span><b>готово</b></div><i class="mind-spark s1"></i><i class="mind-spark s2"></i><i class="mind-spark s3"></i><i class="mind-spark s4"></i><i class="mind-spark s5"></i><i class="mind-spark s6"></i>
 </div>
 </div></section>
 
