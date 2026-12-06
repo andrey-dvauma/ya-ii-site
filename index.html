@@ -104,7 +104,7 @@ h1 em{font-style:italic;color:var(--gold2)}
 @media(max-width:720px){.compare{grid-template-columns:1fr}.compare-col.good{border-left:0;border-top:1px solid rgba(231,203,132,.2)}}
 /* compare */
 
-/* ===== 4 мессенджера, телефон, языки, два ума ===== */
+/* ===== 4 мессенджера, телефон, языки ===== */
 .header-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
 .header-phone{font-size:12px;letter-spacing:.03em;color:var(--paper);text-decoration:none;white-space:nowrap;font-weight:600}
 .header-phone:hover{color:var(--gold2)}
@@ -128,6 +128,13 @@ h1 em{font-style:italic;color:var(--gold2)}
 .footer-soc{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.footer-soc a{text-decoration:none;color:rgba(246,240,228,.6)}.footer-soc a:hover{color:var(--gold2)}
 @media(max-width:1100px){.header-phone{display:none}}
 @media(max-width:920px){.header-right{gap:8px}.header-cta{display:none}.lang-btn{padding:7px 9px}.minds{flex-direction:column;align-items:center}.mind{width:100%;max-width:520px}.mind--plus{min-height:24px;max-height:24px;font-size:22px}.footer-soc{justify-content:center}}
+
+/* ===== 4 мессенджера в шапке ===== */
+.header-socials{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.header-social{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(231,203,132,.3);color:rgba(246,240,228,.8);font-size:8.5px;font-weight:800;letter-spacing:.02em;text-decoration:none;font-family:var(--sans);transition:.2s}
+.header-social:hover{background:var(--gold2);border-color:var(--gold2);color:#17130e}
+@media(max-width:1320px){.header-phone{display:none}}
+@media(max-width:920px){.header-social{width:30px;height:30px;font-size:7.5px}.header-socials{gap:5px}}
 </style>
 </head>
 <body>
@@ -139,7 +146,7 @@ h1 em{font-style:italic;color:var(--gold2)}
 <a class="header-phone" href="tel:+79162227717">8 916 222 77 17</a>
 <div class="lang-widget" id="langWidget"><button class="lang-btn" id="langBtn" type="button" aria-label="Язык сайта"><span class="globe">&#127760;</span><span id="langNow">RU</span></button>
 <div class="lang-menu" id="langMenu"><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en">English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="pt">Português</button><button type="button" data-lang="tr">Türkçe</button><button type="button" data-lang="zh-CN">中文</button><button type="button" data-lang="ar">العربية</button></div></div>
-<a class="btn btn-gold header-cta" href="#contact">Обсудить</a>
+<div class="header-socials"><a class="header-social" href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener" title="MAX" aria-label="MAX">MAX</a><a class="header-social" href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener" title="IMO" aria-label="IMO">IMO</a><a class="header-social" href="https://wa.me/79162227717" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">WA</a><a class="header-social" href="https://t.me/andrey22101978" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">TG</a></div>
 </div>
 </div></header>
 
@@ -203,16 +210,6 @@ h1 em{font-style:italic;color:var(--gold2)}
 </div>
 </div></section>
 
-<section class="section" id="two-minds"><div class="wrap">
-<div class="section-head reveal"><div><div class="eyebrow">Два ума</div><h2>Человек и ИИ.<br><em>Один результат.</em></h2></div><p>Не «или человек, или ИИ». Два ума работают вместе — и вы получаете сделанное дело.</p></div>
-<div class="minds reveal">
-<div class="mind"><span class="pill">Человек</span><h3>Смысл, тон, ответственность</h3><p>Понимает контекст, проверяет факты, принимает решения и отвечает за результат.</p></div>
-<div class="mind mind--plus">＋</div>
-<div class="mind"><span class="pill">ИИ</span><h3>Скорость, варианты, порядок</h3><p>Быстро собирает информацию, готовит черновики и помогает не упустить детали.</p></div>
-</div>
-<p class="minds-result">Вместе — <b>два ума</b>. Один персональный помощник.</p>
-</div></section>
-
 <section class="section paper" id="pricing"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">Тарифы</div><h2>Премиальный сервис.<br><em>Без сюрпризов.</em></h2></div><p>Точная стоимость — после знакомства. Лимиты задач нужны, чтобы качество не падало.</p></div>
 <div class="pricing">
@@ -243,7 +240,7 @@ h1 em{font-style:italic;color:var(--gold2)}
 <div class="reveal"><div class="eyebrow">Связаться</div><h2>Освободите время<br>для <em>главного</em></h2><p>Напишите, какие задачи забирают больше всего времени. Предложу формат и честно скажу, если это не наша работа.</p></div>
 <div class="contact-card reveal"><small>Прямая связь</small><a href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener">MAX <span>написать</span></a><a href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener">IMO <span>написать</span></a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp <span>написать</span></a><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram <span>написать</span></a><a href="tel:+79162227717">8 916 222 77 17 <span>позвонить</span></a></div>
 </div></section>
-<footer class="footer"><div class="wrap"><span>© 2026 · Я и ИИ · Два ума · личный помощник</span><span class="footer-soc"><a href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener">MAX</a><a href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener">IMO</a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram</a><span>·</span><a href="https://ya-ii.ru/">ya-ii.ru</a> · <a href="/privacy.html">конфиденциальность</a></span></div></footer>
+<footer class="footer"><div class="wrap"><span>© 2026 · Я и ИИ · личный помощник</span><span class="footer-soc"><a href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener">MAX</a><a href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener">IMO</a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram</a><span>·</span><a href="https://ya-ii.ru/">ya-ii.ru</a> · <a href="/privacy.html">конфиденциальность</a></span></div></footer>
 <script>
 const b=document.getElementById('burger'),n=document.getElementById('nav');if(b){b.addEventListener('click',()=>{n.classList.toggle('open');b.textContent=n.classList.contains('open')?'✕':'☰'})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
