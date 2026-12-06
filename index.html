@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#0f0d0a">
 <meta name="yandex-verification" content="70728000b6314e77">
 <link rel="canonical" href="https://ya-ii.ru/">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,6 +188,22 @@ h1 em{font-style:italic;color:var(--gold2)}
 @media(max-width:1500px){.logo small{font-size:15px!important}.header .nav a{font-size:20px!important}}
 @media(max-width:1320px){.logo small{font-size:13px!important}.header .nav a{font-size:18px!important}}
 @media(max-width:920px){.logo small{font-size:10px!important}.header .nav a{font-size:20px!important}}
+
+/* ===== ЦЕНТРИРОВАНИЕ ЛОГОТИПА ===== */
+.logo>span:last-child{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1!important}
+.logo b,.logo small{text-align:center!important;display:block!important;width:100%!important}
+.logo b{line-height:1!important}
+.logo small{line-height:1.15!important}
+/* ===== ЗАМЕТНАЯ CSS-АНИМАЦИЯ (дополнение к canvas) ===== */
+.hero-rings{position:absolute;right:3%;top:14%;width:min(48vw,600px);height:min(48vw,600px);z-index:1;pointer-events:none;opacity:.8}
+.hero-rings span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(231,203,132,.22)}
+.hero-rings span:nth-child(1){inset:4%;border-top-color:rgba(240,222,170,.75);border-left-color:rgba(240,222,170,.30);animation:ringSpin 18s linear infinite}
+.hero-rings span:nth-child(2){inset:13%;border-right-color:rgba(201,162,39,.65);border-bottom-color:rgba(201,162,39,.20);animation:ringSpin 26s linear infinite reverse}
+.hero-rings span:nth-child(3){inset:23%;border-top-color:rgba(246,240,228,.32);border-right-color:rgba(246,240,228,.10);animation:ringSpin 34s linear infinite}
+.hero-rings:after{content:"";position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.12),transparent 65%);animation:ringGlow 8s ease-in-out infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes ringGlow{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+@media(max-width:920px){.hero-rings{width:80vw;height:80vw;right:-24%;top:8%;opacity:.5}}
 </style>
 </head>
 <body>
@@ -203,7 +219,7 @@ h1 em{font-style:italic;color:var(--gold2)}
 </div>
 </div></header>
 
-<section class="hero" id="top"><div class="hero-aurora" aria-hidden="true"></div><canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas><div class="wrap">
+<section class="hero" id="top"><div class="hero-aurora" aria-hidden="true"></div><canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas><div class="hero-rings" aria-hidden="true"><span></span><span></span><span></span></div><div class="wrap">
 <div>
 <div class="eyebrow">Человек + ИИ · премиальный сервис</div>
 <h1>Личный помощник<br>для тех, кто <em>ценит время</em></h1>
