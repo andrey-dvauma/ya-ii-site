@@ -371,11 +371,22 @@ h1 em{font-style:italic;color:var(--gold2)}
 /* ===== ГЛАВНЫЙ БЛОК ЧУТЬ НИЖЕ, ЧТОБЫ НЕ ЛИПНУЛ К ЛОГОТИПУ ===== */
 .hero .wrap{transform:translateY(16px)}
 @media(max-width:920px){.hero .wrap{transform:translateY(8px)}}
+
+/* ===== ИСКРЫ И ПЕРЕЛИВ ===== */
+.logo-spark{position:absolute;z-index:4;width:3px;height:3px;border-radius:50%;background:#fff3c9;box-shadow:0 0 5px #fff3c9,0 0 12px rgba(231,203,132,.9);opacity:0;pointer-events:none}
+.logo-spark.sp1{left:6px;top:5px;animation:sparkTw 4.2s ease-in-out infinite}
+.logo-spark.sp2{right:2px;top:12px;animation:sparkTw 5.1s .8s ease-in-out infinite}
+.logo-spark.sp3{left:44px;bottom:1px;animation:sparkTw 4.7s 1.6s ease-in-out infinite}
+.logo-spark.sp4{right:18px;bottom:4px;animation:sparkTw 5.6s 2.4s ease-in-out infinite}
+@keyframes sparkTw{0%,100%{opacity:0;transform:scale(.5)}18%,32%{opacity:1;transform:scale(1.15)}45%{opacity:.15;transform:scale(.7)}}
+.logo-sub{background:linear-gradient(100deg,#c9a227 0%,#e7cb84 16%,#fff6d6 28%,#e7cb84 42%,#c9a227 56%,#f6df9e 72%,#c9a227 88%,#e7cb84 100%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:subFlow 7s linear infinite!important;text-shadow:none!important;filter:drop-shadow(0 0 9px rgba(201,162,39,.16))!important}
+@keyframes subFlow{to{background-position:-240% 0}}
+@media(prefers-reduced-motion:reduce){.logo-spark,.logo-sub{animation:none!important}.logo-sub{-webkit-text-fill-color:var(--gold2)!important;color:var(--gold2)!important;background:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#top" aria-label="Я - ИИ — на главную"><span class="logo-balls" aria-hidden="true"><span class="lb lb-y">Я</span><span class="lb lb-ai">ИИ</span></span><span class="logo-sub">ПЕРСОНАЛЬНЫЙ<br>ПОМОЩНИК</span></a>
+<a class="logo" href="#top" aria-label="Я - ИИ — на главную"><span class="logo-balls" aria-hidden="true"><span class="lb lb-y">Я</span><span class="lb lb-ai">ИИ</span><i class="logo-spark sp1"></i><i class="logo-spark sp2"></i><i class="logo-spark sp3"></i><i class="logo-spark sp4"></i></span><span class="logo-sub">ПЕРСОНАЛЬНЫЙ<br>ПОМОЩНИК</span></a>
 <button class="burger" id="burger" aria-label="Меню">☰</button>
 <nav class="nav" id="nav"><a href="#tasks">Задачи</a><a href="#why">Почему&nbsp;мы</a><a href="#how">Как&nbsp;работает</a><a href="#pricing">Тарифы</a><a href="#contact">Контакты</a></nav>
 <div class="header-right">
