@@ -295,11 +295,42 @@ h1 em{font-style:italic;color:var(--gold2)}
 @media(max-width:1500px){.logo b,.logo small{font-size:18px!important}}
 @media(max-width:1320px){.logo b,.logo small{font-size:16px!important}}
 @media(max-width:920px){.logo b,.logo small{font-size:15px!important}}
+
+/* ===== ЛОГОТИП ВАРИАНТ 8 ===== */
+.logo{gap:10px!important;align-items:center!important}
+.logo__mark{display:none!important}
+.logo-balls{position:relative!important;width:76px!important;height:50px!important;flex:0 0 76px!important;display:block!important}
+.lb{position:absolute;top:0;width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:17px;color:#17130e;line-height:1;letter-spacing:-.02em}
+.lb-y{left:0;background:radial-gradient(circle at 35% 30%,#fffdf5 0%,#f6eede 55%,#d9c49a 100%);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lb-ai{left:26px;background:radial-gradient(circle at 35% 30%,#f7e3a6 0%,#d8b25a 55%,#a3811b 100%);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.logo-sub{font-family:var(--serif)!important;font-size:12px!important;font-weight:700!important;line-height:1.12!important;letter-spacing:.10em!important;color:var(--gold2)!important;text-align:left!important;white-space:nowrap!important;text-transform:uppercase!important}
+@media(max-width:1500px){.logo-balls{width:70px!important;flex-basis:70px!important;height:46px!important}.lb{width:46px;height:46px;font-size:15px}.lb-ai{left:24px}.logo-sub{font-size:11px!important}}
+@media(max-width:1320px){.logo-balls{width:64px!important;flex-basis:64px!important;height:42px!important}.lb{width:42px;height:42px;font-size:14px}.lb-ai{left:22px}.logo-sub{font-size:10px!important}}
+@media(max-width:920px){.logo-balls{width:58px!important;flex-basis:58px!important;height:38px!important}.lb{width:38px;height:38px;font-size:12px}.lb-ai{left:20px}.logo-sub{font-size:9px!important}}
+
+/* ===== ЛОГОТИП V8: ШАРЫ СВЕРХУ, ПОДПИСЬ ВНИЗУ ===== */
+.logo{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important}
+.logo-balls{width:74px!important;height:48px!important;flex:0 0 48px!important;position:relative!important}
+.lb{width:48px!important;height:48px!important;font-size:16px!important}
+.lb-ai{left:26px!important}
+.logo-sub{font-size:11px!important;line-height:1.05!important;text-align:center!important;letter-spacing:.08em!important;white-space:nowrap!important}
+@media(max-width:1320px){.logo-balls{width:66px!important;height:43px!important;flex-basis:43px!important}.lb{width:43px!important;height:43px!important;font-size:14px!important}.lb-ai{left:23px!important}.logo-sub{font-size:10px!important}}
+@media(max-width:920px){.logo-balls{width:58px!important;height:38px!important;flex-basis:38px!important}.lb{width:38px!important;height:38px!important;font-size:12px!important}.lb-ai{left:20px!important}.logo-sub{font-size:9px!important}}
+
+/* ===== ЛОГОТИП V8: КРУПНЕЕ ===== */
+.logo{gap:3px!important}
+.logo-balls{width:90px!important;height:60px!important;flex:0 0 60px!important}
+.lb{width:60px!important;height:60px!important;font-size:20px!important}
+.lb-ai{left:32px!important}
+.logo-sub{font-size:13px!important;line-height:1.06!important;letter-spacing:.07em!important}
+@media(max-width:1500px){.logo-balls{width:82px!important;height:55px!important;flex-basis:55px!important}.lb{width:55px!important;height:55px!important;font-size:18px!important}.lb-ai{left:29px!important}.logo-sub{font-size:12px!important}}
+@media(max-width:1320px){.logo-balls{width:70px!important;height:47px!important;flex-basis:47px!important}.lb{width:47px!important;height:47px!important;font-size:15px!important}.lb-ai{left:25px!important}.logo-sub{font-size:10.5px!important}}
+@media(max-width:920px){.logo-balls{width:58px!important;height:38px!important;flex-basis:38px!important}.lb{width:38px!important;height:38px!important;font-size:12px!important}.lb-ai{left:20px!important}.logo-sub{font-size:9px!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="#top" aria-label="Я - ИИ — на главную"><span class="logo__mark" aria-hidden="true"></span><span><b>Я - ИИ</b><small>персональный помощник</small></span></a>
+<a class="logo" href="#top" aria-label="Я - ИИ — на главную"><span class="logo-balls" aria-hidden="true"><span class="lb lb-y">Я</span><span class="lb lb-ai">ИИ</span></span><span class="logo-sub">ПЕРСОНАЛЬНЫЙ<br>ПОМОЩНИК</span></a>
 <button class="burger" id="burger" aria-label="Меню">☰</button>
 <nav class="nav" id="nav"><a href="#tasks">Задачи</a><a href="#why">Почему&nbsp;мы</a><a href="#how">Как&nbsp;работает</a><a href="#pricing">Тарифы</a><a href="#contact">Контакты</a></nav>
 <div class="header-right">
