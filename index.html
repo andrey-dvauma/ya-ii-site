@@ -265,6 +265,10 @@ h1 em{font-style:italic;color:var(--gold2)}
 /* ===== МЕНЮ НЕ ПЕРЕНОСИТСЯ ===== */
 .header .nav{display:flex!important;flex-wrap:nowrap!important;flex:0 0 auto!important;min-width:0!important}
 .header .nav a{display:inline-block!important;flex:0 0 auto!important;white-space:nowrap!important}
+
+/* ===== СТРЕЛКА-ССЫЛКА НАВЕРХ ===== */
+.to-top{text-decoration:none!important;font-family:var(--serif)!important;line-height:1!important;color:var(--gold2)!important;font-weight:400!important}
+.to-top:active{transform:scale(.94)!important}
 </style>
 </head>
 <body>
@@ -439,7 +443,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)star
 start();smooth();
 })();
 </script>
-<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<a class="to-top" id="toTop" href="#top" aria-label="Наверх" title="Наверх">↑</a>
 
 <script>
 (function(){
