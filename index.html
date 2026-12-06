@@ -103,13 +103,44 @@ h1 em{font-style:italic;color:var(--gold2)}
 .compare-col{padding:30px}.compare-col h3{font-family:var(--serif);font-size:22px;font-weight:500;margin:0 0 16px}.compare-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:12.5px}.compare-col li{padding-left:20px;position:relative}.compare-col.bad{background:rgba(255,252,243,.02);color:rgba(246,240,228,.5)}.compare-col.bad li:before{content:"—";position:absolute;left:0;color:#8d7c61}.compare-col.good{background:rgba(201,162,39,.08);border-left:1px solid rgba(231,203,132,.2)}.compare-col.good h3{color:var(--gold2)}.compare-col.good li:before{content:"✓";position:absolute;left:0;color:var(--gold2)}
 @media(max-width:720px){.compare{grid-template-columns:1fr}.compare-col.good{border-left:0;border-top:1px solid rgba(231,203,132,.2)}}
 /* compare */
+
+/* ===== 4 мессенджера, телефон, языки, два ума ===== */
+.header-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.header-phone{font-size:12px;letter-spacing:.03em;color:var(--paper);text-decoration:none;white-space:nowrap;font-weight:600}
+.header-phone:hover{color:var(--gold2)}
+.header-cta{padding:11px 18px!important;font-size:9px!important;white-space:nowrap}
+.lang-widget{position:relative;z-index:60;flex:0 0 auto}
+.lang-btn{display:flex;align-items:center;gap:6px;border:1px solid rgba(231,203,132,.35);background:rgba(255,252,243,.06);color:var(--paper);padding:8px 11px;border-radius:999px;font-size:10px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.lang-btn:hover{border-color:var(--gold2);color:var(--gold2)}
+.lang-btn .globe{font-size:14px;line-height:1}
+.lang-menu{display:none;position:absolute;right:0;top:40px;min-width:180px;background:#17130e;border:1px solid rgba(231,203,132,.35);border-radius:12px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.lang-menu.is-open{display:block}
+.lang-menu button{display:block;width:100%;text-align:left;padding:8px 11px;border:0;background:transparent;color:#efe6d2;font-size:12px;border-radius:8px;cursor:pointer}
+.lang-menu button:hover{background:rgba(231,203,132,.16);color:#fff}
+.lang-menu button.is-active{background:rgba(231,203,132,.22);color:#ffe9b8}
+.lang-note{position:fixed;right:16px;bottom:64px;z-index:120;background:rgba(20,18,14,.95);color:#ffd9a0;border:1px solid rgba(231,203,132,.4);border-radius:10px;padding:8px 12px;font-size:12px;display:none}
+.goog-te-banner-frame,.goog-te-banner-frame.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}#google_translate_element{display:none!important}
+.minds{display:flex;align-items:stretch;justify-content:center;gap:14px;margin-top:10px}
+.mind{flex:1;max-width:430px;background:rgba(255,252,243,.03);border:1px solid rgba(231,203,132,.18);border-radius:20px;padding:26px}
+.mind h3{font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.2;margin:14px 0 8px}.mind p{font-size:12.5px;color:rgba(246,240,228,.6);margin:0}
+.mind--plus{display:flex;align-items:center;justify-content:center;max-width:44px;min-width:44px;padding:0;border:0;color:var(--gold2);font-size:32px;font-family:var(--serif);background:transparent}
+.minds-result{text-align:center;color:rgba(246,240,228,.6);font-size:14px;margin:24px 0 0}.minds-result b{color:var(--gold2);font-weight:600}
+.footer-soc{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.footer-soc a{text-decoration:none;color:rgba(246,240,228,.6)}.footer-soc a:hover{color:var(--gold2)}
+@media(max-width:1100px){.header-phone{display:none}}
+@media(max-width:920px){.header-right{gap:8px}.header-cta{display:none}.lang-btn{padding:7px 9px}.minds{flex-direction:column;align-items:center}.mind{width:100%;max-width:520px}.mind--plus{min-height:24px;max-height:24px;font-size:22px}.footer-soc{justify-content:center}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="#top" aria-label="Я и ИИ — на главную"><svg viewBox="0 0 64 64" width="44" height="44" fill="none"><circle cx="25" cy="32" r="18" stroke="#e7cb84" stroke-width="2"/><circle cx="39" cy="32" r="18" stroke="#e7cb84" stroke-width="2" opacity=".55"/><circle cx="32" cy="32" r="4.5" fill="#f6f0e4"/><path d="M32 5v7M32 52v7M5 32h7M52 32h7" stroke="#e7cb84" stroke-width="1.5" opacity=".65"/></svg><span><b>Я и ИИ</b><small>личный помощник</small></span></a>
 <button class="burger" id="burger" aria-label="Меню">☰</button>
-<nav class="nav" id="nav"><a href="#tasks">Задачи</a><a href="#why">Почему мы</a><a href="#how">Как работает</a><a href="#pricing">Тарифы</a><a href="#boundaries">Границы</a><a class="cta" href="#contact">Обсудить</a></nav>
+<nav class="nav" id="nav"><a href="#tasks">Задачи</a><a href="#why">Почему мы</a><a href="#how">Как работает</a><a href="#pricing">Тарифы</a><a href="#boundaries">Границы</a></nav>
+<div class="header-right">
+<a class="header-phone" href="tel:+79162227717">8 916 222 77 17</a>
+<div class="lang-widget" id="langWidget"><button class="lang-btn" id="langBtn" type="button" aria-label="Язык сайта"><span class="globe">&#127760;</span><span id="langNow">RU</span></button>
+<div class="lang-menu" id="langMenu"><button type="button" data-lang="ru">Русский</button><button type="button" data-lang="en">English</button><button type="button" data-lang="de">Deutsch</button><button type="button" data-lang="fr">Français</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="pt">Português</button><button type="button" data-lang="tr">Türkçe</button><button type="button" data-lang="zh-CN">中文</button><button type="button" data-lang="ar">العربية</button></div></div>
+<a class="btn btn-gold header-cta" href="#contact">Обсудить</a>
+</div>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
@@ -172,6 +203,16 @@ h1 em{font-style:italic;color:var(--gold2)}
 </div>
 </div></section>
 
+<section class="section" id="two-minds"><div class="wrap">
+<div class="section-head reveal"><div><div class="eyebrow">Два ума</div><h2>Человек и ИИ.<br><em>Один результат.</em></h2></div><p>Не «или человек, или ИИ». Два ума работают вместе — и вы получаете сделанное дело.</p></div>
+<div class="minds reveal">
+<div class="mind"><span class="pill">Человек</span><h3>Смысл, тон, ответственность</h3><p>Понимает контекст, проверяет факты, принимает решения и отвечает за результат.</p></div>
+<div class="mind mind--plus">＋</div>
+<div class="mind"><span class="pill">ИИ</span><h3>Скорость, варианты, порядок</h3><p>Быстро собирает информацию, готовит черновики и помогает не упустить детали.</p></div>
+</div>
+<p class="minds-result">Вместе — <b>два ума</b>. Один персональный помощник.</p>
+</div></section>
+
 <section class="section paper" id="pricing"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">Тарифы</div><h2>Премиальный сервис.<br><em>Без сюрпризов.</em></h2></div><p>Точная стоимость — после знакомства. Лимиты задач нужны, чтобы качество не падало.</p></div>
 <div class="pricing">
@@ -200,12 +241,28 @@ h1 em{font-style:italic;color:var(--gold2)}
 
 <section class="contact" id="contact"><div class="wrap">
 <div class="reveal"><div class="eyebrow">Связаться</div><h2>Освободите время<br>для <em>главного</em></h2><p>Напишите, какие задачи забирают больше всего времени. Предложу формат и честно скажу, если это не наша работа.</p></div>
-<div class="contact-card reveal"><small>Прямая связь</small><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram <span>написать</span></a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp <span>написать</span></a><a href="tel:+79162227717">8 916 222 77 17 <span>позвонить</span></a><a href="https://auditdigital.ru/" target="_blank" rel="noopener">Аудит цифровой <span>сайт</span></a></div>
+<div class="contact-card reveal"><small>Прямая связь</small><a href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener">MAX <span>написать</span></a><a href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener">IMO <span>написать</span></a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp <span>написать</span></a><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram <span>написать</span></a><a href="tel:+79162227717">8 916 222 77 17 <span>позвонить</span></a></div>
 </div></section>
-<footer class="footer"><div class="wrap"><span>© 2026 · Я и ИИ · личный помощник</span><span><a href="https://ya-ii.ru/">ya-ii.ru</a> · <a href="/privacy.html">конфиденциальность</a></span></div></footer>
+<footer class="footer"><div class="wrap"><span>© 2026 · Я и ИИ · Два ума · личный помощник</span><span class="footer-soc"><a href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener">MAX</a><a href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener">IMO</a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram</a><span>·</span><a href="https://ya-ii.ru/">ya-ii.ru</a> · <a href="/privacy.html">конфиденциальность</a></span></div></footer>
 <script>
 const b=document.getElementById('burger'),n=document.getElementById('nav');if(b){b.addEventListener('click',()=>{n.classList.toggle('open');b.textContent=n.classList.contains('open')?'✕':'☰'})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
 </script>
+
+<script>
+(function(){
+var SHORT={ru:'RU',en:'EN',de:'DE',fr:'FR',es:'ES',it:'IT',pt:'PT',tr:'TR','zh-CN':'中文',ar:'AR'};
+var saved='ru'; try{saved=localStorage.getItem('ya_ii_lang')||'ru'}catch(e){}
+var combo=null;
+function setLabel(lang){var n=document.getElementById('langNow');if(n)n.textContent=SHORT[lang]||lang.toUpperCase();var m=document.getElementById('langMenu');if(m){var bs=m.querySelectorAll('button');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('is-active',bs[i].getAttribute('data-lang')===lang)}try{document.documentElement.lang=lang==='ru'?'ru':lang}catch(e){}try{document.documentElement.dir=lang==='ar'?'rtl':'ltr'}catch(e){}}
+function note(t){var d=document.createElement('div');d.className='lang-note';d.textContent=t;document.body.appendChild(d);d.style.display='block';setTimeout(function(){d.style.display='none';d.remove()},6000)}
+function findCombo(){var b=document.getElementById('google_translate_element');if(b){var c=b.querySelector('select.goog-te-combo');if(c)return c}return null}
+function applyLang(lang){if(lang==='ru'){try{localStorage.setItem('ya_ii_lang','ru')}catch(e){}setLabel('ru');location.reload();return}combo=findCombo();if(!combo){note('Перевод загружается… Подождите пару секунд и выберите язык снова.');return}try{combo.value=lang;combo.dispatchEvent(new Event('change'));try{localStorage.setItem('ya_ii_lang',lang)}catch(e){}setLabel(lang)}catch(e){note('Не удалось включить перевод.')}}
+window.googleTranslateElementInit=function(){new google.translate.TranslateElement({pageLanguage:'ru',includedLanguages:'en,de,fr,es,it,pt,tr,zh-CN,ar',autoDisplay:false},'google_translate_element');var tries=0;var t=setInterval(function(){combo=findCombo();tries++;if(combo){clearInterval(t);if(saved&&saved!=='ru')applyLang(saved)}else if(tries>40){clearInterval(t)}},500)};
+function boot(){var btn=document.getElementById('langBtn'),menu=document.getElementById('langMenu');if(btn&&menu){btn.addEventListener('click',function(e){e.stopPropagation();menu.classList.toggle('is-open')});document.addEventListener('click',function(){menu.classList.remove('is-open')});menu.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('button[data-lang]'):null;if(!b)return;e.stopPropagation();menu.classList.remove('is-open');applyLang(b.getAttribute('data-lang'))})}setLabel(saved);var sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';sc.async=true;sc.onerror=function(){note('Перевод сейчас недоступен (Google не загрузился). Сайт работает на русском.')};document.head.appendChild(sc)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+</script>
+<div id="google_translate_element"></div>
 </body>
 </html>
