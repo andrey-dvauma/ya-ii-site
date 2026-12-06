@@ -391,6 +391,41 @@ section[id]{scroll-margin-top:118px!important}
 .top .wrap{min-height:0!important}
 @media(max-width:920px){html{scroll-padding-top:104px!important}section[id]{scroll-margin-top:96px!important}.top{padding:12px 0!important}.top.is-scrolled{padding:8px 0!important}}
 @media(prefers-reduced-motion:reduce){.top{transition:none!important}}
+
+/* ===== КОНСТРУКТОР ЗАДАЧИ ===== */
+.builder{background:radial-gradient(720px 420px at 82% 20%,rgba(201,162,39,.10),transparent 70%),var(--ink);border-top:1px solid rgba(231,203,132,.10);border-bottom:1px solid rgba(231,203,132,.10)}
+.builder-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:28px;align-items:start;margin-top:8px}
+.b-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);font-weight:700;margin:0 0 12px}
+.b-label--tasks{margin-top:26px}
+.b-cats{display:flex;flex-wrap:wrap;gap:8px}
+.b-cat{border:1px solid rgba(231,203,132,.22);background:rgba(255,252,243,.035);color:rgba(246,240,228,.78);padding:11px 14px;border-radius:999px;font-size:11.5px;cursor:pointer;font-family:var(--sans);transition:.2s}
+.b-cat:hover{border-color:rgba(231,203,132,.55);color:var(--paper)}
+.b-cat.is-active{background:var(--gold2);border-color:var(--gold2);color:#17130e;font-weight:700}
+.b-tasks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.b-task{display:flex;align-items:flex-start;gap:10px;border:1px solid rgba(231,203,132,.16);border-radius:13px;padding:12px 12px;cursor:pointer;background:rgba(255,252,243,.025);transition:.2s}
+.b-task:hover{border-color:rgba(231,203,132,.42);background:rgba(255,252,243,.05)}
+.b-task input{position:absolute;opacity:0;pointer-events:none}
+.b-task .b-check{flex:0 0 17px;width:17px;height:17px;border-radius:5px;border:1px solid rgba(231,203,132,.4);margin-top:1px;position:relative;transition:.2s}
+.b-task input:checked+.b-check{background:var(--gold2);border-color:var(--gold2)}
+.b-task input:checked+.b-check:after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:#17130e;font-weight:900}
+.b-task span{font-size:12px;line-height:1.35;color:rgba(246,240,228,.78)}
+.b-task:has(input:checked){border-color:rgba(231,203,132,.65);background:rgba(231,203,132,.09)}
+.builder-result{position:sticky;top:120px;border:1px solid rgba(231,203,132,.26);border-radius:24px;background:linear-gradient(160deg,rgba(231,203,132,.10),rgba(255,252,243,.02));padding:22px;min-height:300px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.b-result-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(231,203,132,.14)}
+.b-result-top span{font-family:var(--serif);font-size:23px;color:var(--paper)}
+.b-result-top small{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,240,228,.45)}
+.b-empty{font-size:12.5px;line-height:1.65;color:rgba(246,240,228,.55);padding:24px 2px 8px}
+.b-selected{display:flex;flex-wrap:wrap;gap:6px;padding:16px 0 4px}
+.b-chip{font-size:10px;border:1px solid rgba(231,203,132,.3);border-radius:999px;padding:6px 10px;color:var(--gold2)}
+.b-example{padding-top:14px}.b-example-title{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,240,228,.45);margin-bottom:8px}
+.b-example-item{padding:10px 0;border-bottom:1px solid rgba(231,203,132,.1)}.b-example-item:last-child{border-bottom:0}
+.b-example-item b{display:block;font-size:12px;color:var(--paper);font-weight:600;margin-bottom:3px}
+.b-example-item span{font-size:11.5px;line-height:1.5;color:rgba(246,240,228,.62)}
+.b-example-item em{display:block;font-style:normal;font-size:10px;color:var(--gold2);margin-top:4px}
+.b-hint{font-size:9.5px;color:rgba(246,240,228,.35);line-height:1.5;padding:12px 0 14px}
+.b-actions{display:flex;gap:8px;flex-wrap:wrap}.b-actions .btn{padding:11px 15px;font-size:9px}
+.b-copied{font-size:10px;color:var(--gold2);padding-top:8px}
+@media(max-width:900px){.builder-grid{grid-template-columns:1fr}.builder-result{position:static;order:2}.b-tasks{grid-template-columns:1fr}.b-actions .btn{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -453,6 +488,29 @@ section[id]{scroll-margin-top:118px!important}
 <div class="card reveal"><div class="num">14</div><h3>Проверка информации</h3><p>Проверяем факты, находим первоисточники, собираем понятную выжимку без воды.</p></div>
 <div class="card reveal"><div class="num">15</div><h3>Личные проекты и обучение</h3><p>Подбираем курсы, материалы и план действий. Помогаем не утонуть в вариантах.</p></div>
 
+</div>
+</div></section>
+
+<section class="section builder" id="builder"><div class="wrap">
+<div class="section-head reveal"><div><div class="eyebrow">Конструктор</div><h2>Соберите свою задачу.<br><em>Увидите результат.</em></h2></div><p>Выберите категорию и задачи — покажу пример того, что получите. Без обязательств.</p></div>
+<div class="builder-grid reveal">
+<div class="builder-controls">
+<div class="b-label">1. Категория</div>
+<div class="b-cats" id="bCats"></div>
+<div class="b-label b-label--tasks">2. Что передать</div>
+<div class="b-tasks" id="bTasks"></div>
+</div>
+<aside class="builder-result">
+<div class="b-result-top"><span>Ваш бриф</span><small>пример результата</small></div>
+<div class="b-empty" id="bEmpty">Выберите задачи слева — здесь появится пример результата и бриф для отправки.</div>
+<div class="b-result-body" id="bResultBody" hidden>
+<div class="b-selected" id="bSelected"></div>
+<div class="b-example"><div class="b-example-title">Что получите</div><div id="bExamples"></div></div>
+<div class="b-hint">Ориентир по времени — после знакомства. Это пример, а не гарантия.</div>
+<div class="b-actions"><button type="button" class="btn btn-gold" id="bCopy">Скопировать бриф</button><a class="btn btn-line" href="https://t.me/andrey22101978" target="_blank" rel="noopener">Отправить в Telegram</a></div>
+<div class="b-copied" id="bCopied" hidden>Бриф скопирован ✓</div>
+</div>
+</aside>
 </div>
 </div></section>
 
@@ -604,6 +662,46 @@ function start(){cancelAnimationFrame(raf);resize();if(W&&H)raf=requestAnimation
 window.addEventListener('resize',function(){clearTimeout(window.__mcv);window.__mcv=setTimeout(start,180)});
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){active=e.isIntersecting})},{threshold:.1}).observe(stage)}
 start();
+})();
+</script>
+
+<script>
+(function(){
+var DATA={
+ docs:{label:'Документы и письма',tasks:[
+  {id:'letter',label:'Письмо клиенту или партнёру',res:'Готовое письмо в вашем тоне + 2 варианта тона',time:'1–2 часа'},
+  {id:'offer',label:'Коммерческое предложение',res:'Структура, текст и оформление КП',time:'3–5 часов'},
+  {id:'summary',label:'Выжимка из документов',res:'Резюме на 1 страницу и ключевые пункты',time:'2–3 часа'}]},
+ search:{label:'Поиск и сравнение',tasks:[
+  {id:'contractors',label:'Подрядчики и услуги',res:'Таблица 5–7 вариантов с ценами, сроками и минусами',time:'2–4 часа'},
+  {id:'market',label:'Цены и аналоги',res:'Сравнительная таблица и короткий вывод',time:'1–3 часа'},
+  {id:'facts',label:'Проверка информации',res:'Факты, первоисточники и выжимка',time:'1–2 часа'}]},
+ travel:{label:'Поездки',tasks:[
+  {id:'route',label:'Маршрут и логистика',res:'План поездки по дням с временем в пути',time:'3–5 часов'},
+  {id:'hotel',label:'Отель и трансфер',res:'3–5 вариантов с ценами и условиями',time:'2–4 часа'},
+  {id:'tripdoc',label:'Документы для поездки',res:'Чек-лист документов и напоминания',time:'1–2 часа'}]},
+ booking:{label:'Записи и брони',tasks:[
+  {id:'doctor',label:'Запись к специалисту',res:'Варианты времени, запись и напоминание',time:'1–2 часа'},
+  {id:'table',label:'Столик или место',res:'Бронь и подтверждение',time:'30–60 минут'},
+  {id:'event',label:'Небольшое мероприятие',res:'План, подрядчики и тайминг',time:'4–8 часов'}]},
+ reminders:{label:'Напоминания',tasks:[
+  {id:'deadline',label:'Контроль сроков',res:'Календарь дедлайнов и напоминания',time:'1–2 часа'},
+  {id:'meeting',label:'Подготовка к встрече',res:'Повестка, материалы и напоминания',time:'2–3 часа'},
+  {id:'family',label:'Семейное расписание',res:'Сводное расписание без накладок',time:'1–3 часа'}]},
+ personal:{label:'Личные поручения',tasks:[
+  {id:'gift',label:'Подарки',res:'3–5 идей под бюджет и повод',time:'1–2 часа'},
+  {id:'purchase',label:'Покупки и возвраты',res:'Подбор, сравнение и оформление',time:'1–3 часа'},
+  {id:'project',label:'Личный проект',res:'План действий и первые шаги',time:'2–4 часа'}]}
+};
+var cats=document.getElementById('bCats'),tasksBox=document.getElementById('bTasks'),empty=document.getElementById('bEmpty'),body=document.getElementById('bResultBody'),selBox=document.getElementById('bSelected'),exBox=document.getElementById('bExamples'),copyBtn=document.getElementById('bCopy'),copied=document.getElementById('bCopied');
+if(!cats||!tasksBox)return;
+var active='docs',checked={};
+function renderCats(){cats.innerHTML='';Object.keys(DATA).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='b-cat'+(k===active?' is-active':'');b.textContent=DATA[k].label;b.onclick=function(){active=k;checked={};renderCats();renderTasks();renderResult()};cats.appendChild(b)})}
+function renderTasks(){tasksBox.innerHTML='';DATA[active].tasks.forEach(function(t){var l=document.createElement('label');l.className='b-task';var i=document.createElement('input');i.type='checkbox';i.checked=!!checked[t.id];i.onchange=function(){if(i.checked)checked[t.id]=true;else delete checked[t.id];renderResult()};var c=document.createElement('span');c.className='b-check';var s=document.createElement('span');s.textContent=t.label;l.appendChild(i);l.appendChild(c);l.appendChild(s);tasksBox.appendChild(l)})}
+function renderResult(){var ids=Object.keys(checked);if(!ids.length){empty.hidden=false;body.hidden=true;copied.hidden=true;return}empty.hidden=true;body.hidden=false;selBox.innerHTML='';exBox.innerHTML='';var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});chosen.forEach(function(t){var chip=document.createElement('span');chip.className='b-chip';chip.textContent=t.label;selBox.appendChild(chip);var item=document.createElement('div');item.className='b-example-item';item.innerHTML='<b>'+t.label+'</b><span>'+t.res+'</span><em>Ориентир: '+t.time+'</em>';exBox.appendChild(item)})}
+function brief(){var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});return 'Персональный помощник — бриф\nКатегория: '+DATA[active].label+'\nЗадачи: '+chosen.map(function(t){return t.label}).join('; ')+'\nЧто нужно: '+chosen.map(function(t){return t.res}).join('; ')+'\nОриентир: '+chosen.map(function(t){return t.time}).join('; ')}
+copyBtn.onclick=function(){var text=brief();function ok(){copied.hidden=false;setTimeout(function(){copied.hidden=true},3500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok).catch(function(){fallback()})}else{fallback()}function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}};
+renderCats();renderTasks();renderResult();
 })();
 </script>
 </body>
