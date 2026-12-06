@@ -426,6 +426,14 @@ section[id]{scroll-margin-top:118px!important}
 .b-actions{display:flex;gap:8px;flex-wrap:wrap}.b-actions .btn{padding:11px 15px;font-size:9px}
 .b-copied{font-size:10px;color:var(--gold2);padding-top:8px}
 @media(max-width:900px){.builder-grid{grid-template-columns:1fr}.builder-result{position:static;order:2}.b-tasks{grid-template-columns:1fr}.b-actions .btn{flex:1;justify-content:center}}
+
+/* ПАСПОРТ РЕЗУЛЬТАТА */
+
+.b-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px;border-top:1px solid rgba(231,203,132,.14);padding-top:12px}
+.b-meta>div{background:rgba(255,252,243,.025);border:1px solid rgba(231,203,132,.12);border-radius:10px;padding:8px 10px}
+.b-meta span{display:block;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,240,228,.38);margin-bottom:3px}
+.b-meta b{display:block;font-size:10.5px;line-height:1.4;font-weight:500;color:rgba(246,240,228,.78)}
+@media(max-width:520px){.b-meta{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -668,27 +676,27 @@ start();
 <script>
 (function(){
 var DATA={
- docs:{label:'Документы и письма',tasks:[
+ docs:{label:'Документы и письма',need:'вводные, тон и адресат',format:'письмо / документ',no:'банковские доступы, пароли, подпись за вас',tasks:[
   {id:'letter',label:'Письмо клиенту или партнёру',res:'Готовое письмо в вашем тоне + 2 варианта тона',time:'1–2 часа'},
   {id:'offer',label:'Коммерческое предложение',res:'Структура, текст и оформление КП',time:'3–5 часов'},
   {id:'summary',label:'Выжимка из документов',res:'Резюме на 1 страницу и ключевые пункты',time:'2–3 часа'}]},
- search:{label:'Поиск и сравнение',tasks:[
+ search:{label:'Поиск и сравнение',need:'критерии, бюджет, сроки',format:'таблица + короткий вывод',no:'оплата и доступы к кабинетам',tasks:[
   {id:'contractors',label:'Подрядчики и услуги',res:'Таблица 5–7 вариантов с ценами, сроками и минусами',time:'2–4 часа'},
   {id:'market',label:'Цены и аналоги',res:'Сравнительная таблица и короткий вывод',time:'1–3 часа'},
   {id:'facts',label:'Проверка информации',res:'Факты, первоисточники и выжимка',time:'1–2 часа'}]},
- travel:{label:'Поездки',tasks:[
+ travel:{label:'Поездки',need:'даты, бюджет, предпочтения',format:'план поездки / подборка',no:'покупка билетов без вашего подтверждения',tasks:[
   {id:'route',label:'Маршрут и логистика',res:'План поездки по дням с временем в пути',time:'3–5 часов'},
   {id:'hotel',label:'Отель и трансфер',res:'3–5 вариантов с ценами и условиями',time:'2–4 часа'},
   {id:'tripdoc',label:'Документы для поездки',res:'Чек-лист документов и напоминания',time:'1–2 часа'}]},
- booking:{label:'Записи и брони',tasks:[
+ booking:{label:'Записи и брони',need:'даты, район, бюджет',format:'подтверждение + напоминание',no:'медицинские и юридические решения',tasks:[
   {id:'doctor',label:'Запись к специалисту',res:'Варианты времени, запись и напоминание',time:'1–2 часа'},
   {id:'table',label:'Столик или место',res:'Бронь и подтверждение',time:'30–60 минут'},
   {id:'event',label:'Небольшое мероприятие',res:'План, подрядчики и тайминг',time:'4–8 часов'}]},
- reminders:{label:'Напоминания',tasks:[
+ reminders:{label:'Напоминания',need:'даты, участники, приоритеты',format:'календарь / чек-лист',no:'доступ к календарю без разрешения',tasks:[
   {id:'deadline',label:'Контроль сроков',res:'Календарь дедлайнов и напоминания',time:'1–2 часа'},
   {id:'meeting',label:'Подготовка к встрече',res:'Повестка, материалы и напоминания',time:'2–3 часа'},
   {id:'family',label:'Семейное расписание',res:'Сводное расписание без накладок',time:'1–3 часа'}]},
- personal:{label:'Личные поручения',tasks:[
+ personal:{label:'Личные поручения',need:'повод, бюджет, предпочтения',format:'подборка / план',no:'финансовые операции и доступы',tasks:[
   {id:'gift',label:'Подарки',res:'3–5 идей под бюджет и повод',time:'1–2 часа'},
   {id:'purchase',label:'Покупки и возвраты',res:'Подбор, сравнение и оформление',time:'1–3 часа'},
   {id:'project',label:'Личный проект',res:'План действий и первые шаги',time:'2–4 часа'}]}
@@ -698,8 +706,8 @@ if(!cats||!tasksBox)return;
 var active='docs',checked={};
 function renderCats(){cats.innerHTML='';Object.keys(DATA).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='b-cat'+(k===active?' is-active':'');b.textContent=DATA[k].label;b.onclick=function(){active=k;checked={};renderCats();renderTasks();renderResult()};cats.appendChild(b)})}
 function renderTasks(){tasksBox.innerHTML='';DATA[active].tasks.forEach(function(t){var l=document.createElement('label');l.className='b-task';var i=document.createElement('input');i.type='checkbox';i.checked=!!checked[t.id];i.onchange=function(){if(i.checked)checked[t.id]=true;else delete checked[t.id];renderResult()};var c=document.createElement('span');c.className='b-check';var s=document.createElement('span');s.textContent=t.label;l.appendChild(i);l.appendChild(c);l.appendChild(s);tasksBox.appendChild(l)})}
-function renderResult(){var ids=Object.keys(checked);if(!ids.length){empty.hidden=false;body.hidden=true;copied.hidden=true;return}empty.hidden=true;body.hidden=false;selBox.innerHTML='';exBox.innerHTML='';var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});chosen.forEach(function(t){var chip=document.createElement('span');chip.className='b-chip';chip.textContent=t.label;selBox.appendChild(chip);var item=document.createElement('div');item.className='b-example-item';item.innerHTML='<b>'+t.label+'</b><span>'+t.res+'</span><em>Ориентир: '+t.time+'</em>';exBox.appendChild(item)})}
-function brief(){var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});return 'Персональный помощник — бриф\nКатегория: '+DATA[active].label+'\nЗадачи: '+chosen.map(function(t){return t.label}).join('; ')+'\nЧто нужно: '+chosen.map(function(t){return t.res}).join('; ')+'\nОриентир: '+chosen.map(function(t){return t.time}).join('; ')}
+function renderResult(){var ids=Object.keys(checked);if(!ids.length){empty.hidden=false;body.hidden=true;copied.hidden=true;return}empty.hidden=true;body.hidden=false;selBox.innerHTML='';exBox.innerHTML='';var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});chosen.forEach(function(t){var chip=document.createElement('span');chip.className='b-chip';chip.textContent=t.label;selBox.appendChild(chip);var item=document.createElement('div');item.className='b-example-item';item.innerHTML='<b>'+t.label+'</b><span>'+t.res+'</span><em>Ориентир: '+t.time+'</em>';exBox.appendChild(item)});var meta=document.createElement('div');meta.className='b-meta';meta.innerHTML='<div><span>Что нужно от вас</span><b>'+DATA[active].need+'</b></div><div><span>Формат</span><b>'+DATA[active].format+'</b></div><div><span>Кто проверяет</span><b>Человек — факты, тон и детали</b></div><div><span>Чего не делаем</span><b>'+DATA[active].no+'</b></div>';exBox.appendChild(meta)}
+function brief(){var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});return 'Персональный помощник — бриф\nКатегория: '+DATA[active].label+'\nЗадачи: '+chosen.map(function(t){return t.label}).join('; ')+'\nЧто нужно: '+chosen.map(function(t){return t.res}).join('; ')+'\nОриентир: '+chosen.map(function(t){return t.time}).join('; ')+'\nЧто нужно от вас: '+DATA[active].need+'\nФормат: '+DATA[active].format+'\nЧего не делаем: '+DATA[active].no}
 copyBtn.onclick=function(){var text=brief();function ok(){copied.hidden=false;setTimeout(function(){copied.hidden=true},3500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok).catch(function(){fallback()})}else{fallback()}function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}};
 renderCats();renderTasks();renderResult();
 })();
