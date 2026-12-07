@@ -448,6 +448,20 @@ section[id]{scroll-margin-top:118px!important}
 .logo-plus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;color:#17130e;text-shadow:0 0 8px rgba(255,252,243,.75);pointer-events:none}
 @media(max-width:1320px){.logo-plus{font-size:22px}}
 @media(max-width:920px){.logo-plus{font-size:18px}}
+
+/* ===== ЖИРНЫЙ ПЛЮС НА ГРАНИЦЕ ШАРОВ ===== */
+.logo-plus{width:20px!important;height:20px!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:8!important;font-size:0!important;line-height:0!important;pointer-events:none!important;filter:drop-shadow(0 0 3px rgba(255,252,243,.35))}
+.logo-plus:before,.logo-plus:after{content:"";position:absolute;background:#17130e;border-radius:2px}
+.logo-plus:before{left:0;right:0;top:50%;height:6px;transform:translateY(-50%)}
+.logo-plus:after{top:0;bottom:0;left:50%;width:6px;transform:translateX(-50%)}
+@media(max-width:1320px){.logo-plus{width:18px!important;height:18px!important}.logo-plus:before{height:5px}.logo-plus:after{width:5px}}
+@media(max-width:920px){.logo-plus{width:15px!important;height:15px!important}.logo-plus:before{height:4px}.logo-plus:after{width:4px}}
+
+/* ===== ПЛЮС РОВНО НА СТЫКЕ ЦВЕТОВ ===== */
+.logo-plus{left:38px!important}
+@media(max-width:1500px){.logo-plus{left:35px!important}}
+@media(max-width:1320px){.logo-plus{left:30px!important}}
+@media(max-width:920px){.logo-plus{left:24px!important}}
 </style>
 </head>
 <body>
