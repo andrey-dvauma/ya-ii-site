@@ -738,17 +738,32 @@ start();
 
 <script id="js-anchor-offset">
 (function(){
+  var anchorTimer = null;
   function headerOffset(){
     var h=document.querySelector('header.top');
     return (h ? h.getBoundingClientRect().height : 0) + 18;
   }
+  function refineAnchor(id){
+    var section = document.querySelector(id);
+    var el = anchorTarget(section);
+    if(!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    if(Math.abs(top - window.pageYOffset) > 2) window.scrollTo({top: Math.max(0, top), behavior:'auto'});
+  }
+  function anchorTarget(el){
+    if(!el) return null;
+    return el.querySelector('.section-head') || el.querySelector('.wrap') || el;
+  }
   function scrollToAnchor(id){
     if(!id || id === '#') return false;
-    var el = document.querySelector(id);
-    if(!el) return false;
+    var section = document.querySelector(id);
+    if(!section) return false;
     if(id === '#top'){ window.scrollTo({top:0, behavior:'smooth'}); return true; }
+    var el = anchorTarget(section);
     var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
     window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+    clearTimeout(anchorTimer);
+    anchorTimer = setTimeout(function(){ refineAnchor(id); }, 700);
     return true;
   }
   document.addEventListener('click', function(e){
@@ -766,7 +781,8 @@ start();
   // если страница открыта уже с якорем — поправить после загрузки
   window.addEventListener('load', function(){
     if(location.hash) setTimeout(function(){
-      var el = document.querySelector(location.hash);
+      var section = document.querySelector(location.hash);
+      var el = anchorTarget(section);
       if(el){
         var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
         window.scrollTo({top: Math.max(0, top), behavior:'auto'});
