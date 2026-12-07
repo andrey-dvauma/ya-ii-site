@@ -525,6 +525,11 @@ section[id]{scroll-margin-top:118px!important}
 @media(max-width:1500px){.logo-plus{left:36px!important;width:7.5px!important;height:7.5px!important}}
 @media(max-width:1320px){.logo-plus{left:31px!important;width:7px!important;height:7px!important}.logo-plus:before{height:2px!important}.logo-plus:after{width:2px!important}}
 @media(max-width:920px){.logo-plus{left:25px!important;width:6px!important;height:6px!important}.logo-plus:before{height:2px!important}.logo-plus:after{width:2px!important}}
+
+/* ===== ЯКОРЯ С УЧЁТОМ ФИКСИРОВАННОЙ ШАПКИ ===== */
+html{scroll-padding-top:170px!important}
+section[id]{scroll-margin-top:160px!important}
+@media(max-width:920px){html{scroll-padding-top:120px!important}section[id]{scroll-margin-top:110px!important}}
 </style>
 </head>
 <body>
@@ -730,5 +735,45 @@ start();
 })();
 </script>
 
+
+<script id="js-anchor-offset">
+(function(){
+  function headerOffset(){
+    var h=document.querySelector('header.top');
+    return (h ? h.getBoundingClientRect().height : 0) + 18;
+  }
+  function scrollToAnchor(id){
+    if(!id || id === '#') return false;
+    var el = document.querySelector(id);
+    if(!el) return false;
+    if(id === '#top'){ window.scrollTo({top:0, behavior:'smooth'}); return true; }
+    var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+    return true;
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if(!a) return;
+    var id = a.getAttribute('href');
+    if(!id || id === '#') return;
+    if(scrollToAnchor(id)){
+      e.preventDefault();
+      try{ history.replaceState(null,'',id); }catch(err){}
+      var nav = document.querySelector('.nav');
+      if(nav) nav.classList.remove('open');
+    }
+  });
+  // если страница открыта уже с якорем — поправить после загрузки
+  window.addEventListener('load', function(){
+    if(location.hash) setTimeout(function(){
+      var el = document.querySelector(location.hash);
+      if(el){
+        var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+        window.scrollTo({top: Math.max(0, top), behavior:'auto'});
+      }
+    }, 80);
+  });
+})();
+</script>
 </body>
 </html>
