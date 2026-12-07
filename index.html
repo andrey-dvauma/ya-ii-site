@@ -495,29 +495,6 @@ section[id]{scroll-margin-top:118px!important}
 </div>
 </div></section>
 
-<section class="section builder" id="builder"><div class="wrap">
-<div class="section-head reveal"><div><div class="eyebrow">Конструктор</div><h2>Соберите свою задачу.<br><em>Увидите результат.</em></h2></div><p>Выберите категорию и задачи — покажу пример того, что получите. Без обязательств.</p></div>
-<div class="builder-grid reveal">
-<div class="builder-controls">
-<div class="b-label">1. Категория</div>
-<div class="b-cats" id="bCats"></div>
-<div class="b-label b-label--tasks">2. Что передать</div>
-<div class="b-tasks" id="bTasks"></div>
-</div>
-<aside class="builder-result">
-<div class="b-result-top"><span>Ваш бриф</span><small>пример результата</small></div>
-<div class="b-empty" id="bEmpty">Выберите задачи слева — здесь появится пример результата и бриф для отправки.</div>
-<div class="b-result-body" id="bResultBody" hidden>
-<div class="b-selected" id="bSelected"></div>
-<div class="b-example"><div class="b-example-title">Что получите</div><div id="bExamples"></div></div>
-<div class="b-hint">Ориентир по времени — после знакомства. Это пример, а не гарантия.</div>
-<div class="b-actions"><button type="button" class="btn btn-gold" id="bCopy">Скопировать бриф</button><a class="btn btn-line" href="https://t.me/andrey22101978" target="_blank" rel="noopener">Отправить в Telegram</a></div>
-<div class="b-copied" id="bCopied" hidden>Бриф скопирован ✓</div>
-</div>
-</aside>
-</div>
-</div></section>
-
 <section class="section" id="why"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">Почему мы</div><h2>Это не «ИИ-чат».<br><em>Это помощник.</em></h2></div><p>Разница в том, кто отвечает за результат.</p></div>
 <div class="compare reveal">
@@ -658,44 +635,5 @@ start();
 })();
 </script>
 
-<script>
-(function(){
-var DATA={
- docs:{label:'Документы и письма',need:'вводные, тон и адресат',format:'письмо / документ',no:'банковские доступы, пароли, подпись за вас',tasks:[
-  {id:'letter',label:'Письмо клиенту или партнёру',res:'Готовое письмо в вашем тоне + 2 варианта тона',time:'1–2 часа'},
-  {id:'offer',label:'Коммерческое предложение',res:'Структура, текст и оформление КП',time:'3–5 часов'},
-  {id:'summary',label:'Выжимка из документов',res:'Резюме на 1 страницу и ключевые пункты',time:'2–3 часа'}]},
- search:{label:'Поиск и сравнение',need:'критерии, бюджет, сроки',format:'таблица + короткий вывод',no:'оплата и доступы к кабинетам',tasks:[
-  {id:'contractors',label:'Подрядчики и услуги',res:'Таблица 5–7 вариантов с ценами, сроками и минусами',time:'2–4 часа'},
-  {id:'market',label:'Цены и аналоги',res:'Сравнительная таблица и короткий вывод',time:'1–3 часа'},
-  {id:'facts',label:'Проверка информации',res:'Факты, первоисточники и выжимка',time:'1–2 часа'}]},
- travel:{label:'Поездки',need:'даты, бюджет, предпочтения',format:'план поездки / подборка',no:'покупка билетов без вашего подтверждения',tasks:[
-  {id:'route',label:'Маршрут и логистика',res:'План поездки по дням с временем в пути',time:'3–5 часов'},
-  {id:'hotel',label:'Отель и трансфер',res:'3–5 вариантов с ценами и условиями',time:'2–4 часа'},
-  {id:'tripdoc',label:'Документы для поездки',res:'Чек-лист документов и напоминания',time:'1–2 часа'}]},
- booking:{label:'Записи и брони',need:'даты, район, бюджет',format:'подтверждение + напоминание',no:'медицинские и юридические решения',tasks:[
-  {id:'doctor',label:'Запись к специалисту',res:'Варианты времени, запись и напоминание',time:'1–2 часа'},
-  {id:'table',label:'Столик или место',res:'Бронь и подтверждение',time:'30–60 минут'},
-  {id:'event',label:'Небольшое мероприятие',res:'План, подрядчики и тайминг',time:'4–8 часов'}]},
- reminders:{label:'Напоминания',need:'даты, участники, приоритеты',format:'календарь / чек-лист',no:'доступ к календарю без разрешения',tasks:[
-  {id:'deadline',label:'Контроль сроков',res:'Календарь дедлайнов и напоминания',time:'1–2 часа'},
-  {id:'meeting',label:'Подготовка к встрече',res:'Повестка, материалы и напоминания',time:'2–3 часа'},
-  {id:'family',label:'Семейное расписание',res:'Сводное расписание без накладок',time:'1–3 часа'}]},
- personal:{label:'Личные поручения',need:'повод, бюджет, предпочтения',format:'подборка / план',no:'финансовые операции и доступы',tasks:[
-  {id:'gift',label:'Подарки',res:'3–5 идей под бюджет и повод',time:'1–2 часа'},
-  {id:'purchase',label:'Покупки и возвраты',res:'Подбор, сравнение и оформление',time:'1–3 часа'},
-  {id:'project',label:'Личный проект',res:'План действий и первые шаги',time:'2–4 часа'}]}
-};
-var cats=document.getElementById('bCats'),tasksBox=document.getElementById('bTasks'),empty=document.getElementById('bEmpty'),body=document.getElementById('bResultBody'),selBox=document.getElementById('bSelected'),exBox=document.getElementById('bExamples'),copyBtn=document.getElementById('bCopy'),copied=document.getElementById('bCopied');
-if(!cats||!tasksBox)return;
-var active='docs',checked={};
-function renderCats(){cats.innerHTML='';Object.keys(DATA).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='b-cat'+(k===active?' is-active':'');b.textContent=DATA[k].label;b.onclick=function(){active=k;checked={};renderCats();renderTasks();renderResult()};cats.appendChild(b)})}
-function renderTasks(){tasksBox.innerHTML='';DATA[active].tasks.forEach(function(t){var l=document.createElement('label');l.className='b-task';var i=document.createElement('input');i.type='checkbox';i.checked=!!checked[t.id];i.onchange=function(){if(i.checked)checked[t.id]=true;else delete checked[t.id];renderResult()};var c=document.createElement('span');c.className='b-check';var s=document.createElement('span');s.textContent=t.label;l.appendChild(i);l.appendChild(c);l.appendChild(s);tasksBox.appendChild(l)})}
-function renderResult(){var ids=Object.keys(checked);if(!ids.length){empty.hidden=false;body.hidden=true;copied.hidden=true;return}empty.hidden=true;body.hidden=false;selBox.innerHTML='';exBox.innerHTML='';var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});chosen.forEach(function(t){var chip=document.createElement('span');chip.className='b-chip';chip.textContent=t.label;selBox.appendChild(chip);var item=document.createElement('div');item.className='b-example-item';item.innerHTML='<b>'+t.label+'</b><span>'+t.res+'</span><em>Ориентир: '+t.time+'</em>';exBox.appendChild(item)});var meta=document.createElement('div');meta.className='b-meta';meta.innerHTML='<div><span>Что нужно от вас</span><b>'+DATA[active].need+'</b></div><div><span>Формат</span><b>'+DATA[active].format+'</b></div><div><span>Кто проверяет</span><b>Человек — факты, тон и детали</b></div><div><span>Чего не делаем</span><b>'+DATA[active].no+'</b></div>';exBox.appendChild(meta)}
-function brief(){var chosen=DATA[active].tasks.filter(function(t){return checked[t.id]});return 'Персональный помощник — бриф\nКатегория: '+DATA[active].label+'\nЗадачи: '+chosen.map(function(t){return t.label}).join('; ')+'\nЧто нужно: '+chosen.map(function(t){return t.res}).join('; ')+'\nОриентир: '+chosen.map(function(t){return t.time}).join('; ')+'\nЧто нужно от вас: '+DATA[active].need+'\nФормат: '+DATA[active].format+'\nЧего не делаем: '+DATA[active].no}
-copyBtn.onclick=function(){var text=brief();function ok(){copied.hidden=false;setTimeout(function(){copied.hidden=true},3500)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok).catch(function(){fallback()})}else{fallback()}function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}};
-renderCats();renderTasks();renderResult();
-})();
-</script>
 </body>
 </html>
