@@ -430,6 +430,19 @@ section[id]{scroll-margin-top:118px!important}
 .b-meta span{display:block;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,240,228,.38);margin-bottom:3px}
 .b-meta b{display:block;font-size:10.5px;line-height:1.4;font-weight:500;color:rgba(246,240,228,.78)}
 @media(max-width:520px){.b-meta{grid-template-columns:1fr}}
+
+/* ===== ТАРИФЫ В ТЁМНОМ СТИЛЕ ===== */
+#pricing{background:radial-gradient(760px 420px at 50% 0%,rgba(201,162,39,.10),transparent 70%),var(--ink)!important;color:var(--paper)!important;border-top:1px solid rgba(231,203,132,.10);border-bottom:1px solid rgba(231,203,132,.10)}
+#pricing .section-head p{color:rgba(246,240,228,.55)!important}
+#pricing .plan{background:rgba(255,252,243,.035)!important;border-color:rgba(231,203,132,.22)!important;color:var(--paper)!important;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+#pricing .plan.featured{background:linear-gradient(165deg,rgba(231,203,132,.16),rgba(201,162,39,.06) 55%,rgba(255,252,243,.03))!important;border-color:rgba(231,203,132,.6)!important;color:var(--paper)!important;box-shadow:0 24px 60px rgba(0,0,0,.32)}
+#pricing .plan small{color:var(--gold2)!important}
+#pricing .price{color:var(--gold2)!important}
+#pricing .plan p{color:rgba(246,240,228,.60)!important}
+#pricing .plan a{color:var(--paper)!important;border-color:rgba(231,203,132,.38)!important;background:rgba(255,252,243,.04)!important}
+#pricing .plan a:hover{background:rgba(231,203,132,.14)!important;border-color:var(--gold2)!important}
+#pricing .plan.featured a{background:var(--gold2)!important;border-color:var(--gold2)!important;color:#17130e!important}
+#pricing .plan.featured a:hover{background:#f3dfa4!important}
 </style>
 </head>
 <body>
@@ -530,7 +543,7 @@ section[id]{scroll-margin-top:118px!important}
 </div>
 </div></section>
 
-<section class="section paper" id="pricing"><div class="wrap">
+<section class="section" id="pricing"><div class="wrap">
 <div class="section-head reveal"><div><div class="eyebrow">Тарифы</div><h2>Премиальный сервис.<br><em>Без сюрпризов.</em></h2></div><p>Точная стоимость — после знакомства. Лимиты задач нужны, чтобы качество не падало.</p></div>
 <div class="pricing">
 <div class="plan reveal"><small>Знакомство</small><h3>Пилот</h3><div class="price">4 900 ₽</div><p>2 недели, до 5 задач. Чтобы попробовать формат и понять, подходим ли мы друг другу.</p><a href="#contact">Начать</a></div>
