@@ -747,7 +747,7 @@ start();
     var section = document.querySelector(id);
     var el = anchorTarget(section);
     if(!el) return;
-    var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    var top = el.getBoundingClientRect().top + window.pageYOffset - (headerOffset() - 18);
     if(Math.abs(top - window.pageYOffset) > 2) window.scrollTo({top: Math.max(0, top), behavior:'auto'});
   }
   function anchorTarget(el){
@@ -763,7 +763,7 @@ start();
     var top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset();
     window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
     clearTimeout(anchorTimer);
-    anchorTimer = setTimeout(function(){ refineAnchor(id); }, 700);
+    anchorTimer = setTimeout(function(){ refineAnchor(id); }, 1200);
     return true;
   }
   document.addEventListener('click', function(e){
