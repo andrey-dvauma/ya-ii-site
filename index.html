@@ -531,6 +531,13 @@ html{scroll-padding-top:170px!important}
 section[id]{scroll-margin-top:160px!important}
 @media(max-width:920px){html{scroll-padding-top:120px!important}section[id]{scroll-margin-top:110px!important}}
 .footer-legal{font-size:10px;letter-spacing:.04em}.footer-legal a{color:rgba(246,240,228,.5);text-decoration:none}.footer-legal a:hover{color:#e7cb84}
+
+/* ===== ОНЛАЙН-ПЛАШКА ===== */
+.online-badge{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:9px 16px;border:1px solid rgba(231,203,132,.55);border-radius:999px;background:rgba(231,203,132,.08);color:#e7cb84;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;text-decoration:none}
+.online-badge .online-dot{width:6px;height:6px;border-radius:50%;background:#e7cb84;box-shadow:0 0 9px rgba(231,203,132,.8);flex:0 0 auto}
+.online-badge b{color:rgba(246,240,228,.55);font-weight:500}
+.remote-note{display:inline-block;margin-top:9px;color:#e7cb84;font-size:11px;line-height:1.4;letter-spacing:.03em}
+@media(max-width:560px){.online-badge{font-size:9px;padding:8px 12px;max-width:100%;letter-spacing:.08em}.remote-note{font-size:10px}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -566,7 +573,8 @@ section[id]{scroll-margin-top:160px!important}
 <h1>Персональный помощник<br>для тех, кто <em>ценит время</em></h1>
 <p>Берём на себя рутину: документы, поиск, поездки, записи и личные поручения. <b>ИИ ускоряет, человек доводит до результата.</b> Вы занимаетесь тем, что действительно важно.</p>
 <div class="actions"><a class="btn btn-gold" href="#contact">Обсудить задачу</a><a class="btn btn-line" href="#pricing">Тарифы</a></div>
-<div class="hero-note"><span><i></i>Конфиденциально</span><span><i></i>Удалённо по всей России</span><span><i></i>Ответ в течение рабочего дня</span></div>
+<div class="online-badge"><span class="online-dot"></span>Онлайн по всей России <b>· без офиса и встреч</b></div>
+<div class="hero-note"><span><i></i>Конфиденциально</span><span><i></i>Один ответственный</span><span><i></i>Ответ в течение рабочего дня</span></div>
 </div>
 <div class="concierge"><div class="hero-rings" aria-hidden="true"><span></span><span></span><span></span></div>
 <small>Сегодня в работе</small>
@@ -589,7 +597,7 @@ section[id]{scroll-margin-top:160px!important}
 </div></section>
 
 <section class="section" id="tasks"><div class="wrap">
-<div class="section-head reveal"><div><div class="eyebrow">Задачи</div><h2>Что можно <em>передать нам</em></h2></div><p>15 конкретных дел, которые забирают ваше время. Выберите те, что отдадите нам.</p></div>
+<div class="section-head reveal"><div><div class="eyebrow">Задачи</div><h2>Что можно <em>передать нам</em></h2></div><p>15 конкретных дел, которые забирают ваше время. Выберите те, что отдадите нам.<span class="remote-note">Все задачи — удалённо.</span></p></div>
 <div class="grid3">
 <div class="card reveal"><div class="num">01</div><h3>Документы и письма</h3><p>Черновики, ответы, коммерческие предложения, сопроводительные письма. Приводим к вашему тону.</p></div>
 <div class="card reveal"><div class="num">02</div><h3>Поиск и сравнение</h3><p>Подрядчики, услуги, цены, варианты. Собираем факты в понятную таблицу с выводами.</p></div>
@@ -646,7 +654,7 @@ section[id]{scroll-margin-top:160px!important}
 </div></section>
 
 <section class="section" id="pricing"><div class="wrap">
-<div class="section-head reveal"><div><div class="eyebrow">Тарифы</div><h2>Премиальный сервис.<br><em>Без сюрпризов.</em></h2></div><p>Точная стоимость — после знакомства. Лимиты задач нужны, чтобы качество не падало.</p></div>
+<div class="section-head reveal"><div><div class="eyebrow">Тарифы</div><h2>Премиальный сервис.<br><em>Без сюрпризов.</em></h2></div><p>Точная стоимость — после знакомства. Лимиты задач нужны, чтобы качество не падало.<span class="remote-note">Все форматы — онлайн. Встречи не нужны.</span></p></div>
 <div class="pricing">
 <div class="plan reveal"><small>Знакомство</small><h3>Пилот</h3><div class="price">5 000 ₽</div><p>2 недели, до 5 задач. Чтобы попробовать формат и понять, подходим ли мы друг другу.</p><a href="#contact">Начать</a></div>
 <div class="plan featured reveal"><small>Основной</small><h3>Стандарт</h3><div class="price">15 000 ₽ / мес</div><p>До 30 задач, ответ в течение рабочего дня, один понятный канал связи — MAX, IMO, WhatsApp или Telegram.</p><a href="#contact">Обсудить</a></div>
@@ -655,7 +663,7 @@ section[id]{scroll-margin-top:160px!important}
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
-<div class="reveal"><div class="eyebrow">Контакты</div><h2>Освободите время<br>для <em>главного</em></h2><p>Напишите, какие задачи забирают больше всего времени. Предложу формат и честно скажу, если это не наша работа.</p></div>
+<div class="reveal"><div class="eyebrow">Контакты</div><h2>Освободите время<br>для <em>главного</em></h2><p>Напишите, какие задачи забирают больше всего времени. Предложу формат и честно скажу, если это не наша работа.<span class="remote-note">Работаю удалённо по всей России — без офиса и личных встреч.</span></p></div>
 <div class="contact-card reveal"><small>Прямая связь</small><a href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener">MAX <span>написать</span></a><a href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener">IMO <span>написать</span></a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp <span>написать</span></a><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram <span>написать</span></a><a href="tel:+79162227717">8 916 222 77 17 <span>позвонить</span></a></div>
 </div></section>
 <footer class="footer"><div class="wrap"><span>© 2026 · Я + ИИ · ПЕРСОНАЛЬНЫЙ ПОМОЩНИК</span><span class="footer-legal"><a href="/privacy.html">Политика конфиденциальности</a></span><span class="footer-soc"><a href="https://max.ru/u/f9LHodD0cOJNoT2OFpgMOcGeZj06HTBYUvhBB8HILzFQ9vAUD7OlPcx-zoY" target="_blank" rel="noopener">MAX</a><a href="https://profile.imo.im/profileshare/shr.AAAAAAAAAAAAAAAAAAAAAJK2_A7HvWgRWn5QXckcIo2rwCDe9wNoP_D4H1jW9D5D" target="_blank" rel="noopener">IMO</a><a href="https://wa.me/79162227717" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/andrey22101978" target="_blank" rel="noopener">Telegram</a></span></div></footer>
